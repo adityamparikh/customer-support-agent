@@ -24,6 +24,7 @@ public class BookingService {
     static final int SAMPLE_BOOKING_LENGTH_DAYS = 18;
 
     private final Clock clock;
+    // This singleton bean is called from concurrent HTTP requests, so the map must be thread-safe.
     private final Map<String, Booking> bookings = new ConcurrentHashMap<>();
 
     public BookingService() {
@@ -49,7 +50,10 @@ public class BookingService {
             throw new IllegalStateException(
                     "Cannot cancel booking " + bookingNumber + " because it has already started or completed");
         }
-        bookings.remove(bookingNumber);
+        // Remove only the booking checked above, so two concurrent cancellations cannot both succeed.
+        if (!bookings.remove(bookingNumber, booking)) {
+            throw new BookingNotFoundException(bookingNumber);
+        }
     }
 
     /**

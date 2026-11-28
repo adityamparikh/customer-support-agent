@@ -41,6 +41,7 @@ public class RagConfig {
         try (InputStream content = termsOfUse.getInputStream()) {
             document = new TextDocumentParser().parse(content);
         }
+        document.metadata().put(Document.FILE_NAME, termsOfUse.getFilename());
 
         EmbeddingStoreIngestor.builder()
                 .documentSplitter(DocumentSplitters.recursive(100, 0, tokenizer))
