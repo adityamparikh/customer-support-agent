@@ -10,10 +10,7 @@ public class ChatMemoryConfig {
 
     @Bean
     ChatMemoryProvider chatMemoryProvider() {
-        return memoryId -> MessageWindowChatMemory.builder()
-                .id(memoryId)
-                .maxMessages(20)
-                .build();
+        return memoryId ->
+                MessageWindowChatMemory.builder().id(memoryId).maxMessages(20).build();
     }
-
 }
