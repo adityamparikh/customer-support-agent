@@ -40,7 +40,7 @@ public class JudgeModelAssertions {
 
     private static final ResponseFormat RESPONSE_FORMAT = ResponseFormat.builder()
             .type(JSON)
-            .jsonSchema(JsonSchemas.jsonSchemaFrom(ConditionAssessments.class).get())
+            .jsonSchema(JsonSchemas.jsonSchemaFrom(ConditionAssessments.class).orElseThrow())
             .build();
 
     public static ModelAssertion with(ChatModel judgeModel) {
